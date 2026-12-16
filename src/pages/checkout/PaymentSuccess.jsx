@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { CheckCircle2, FileText, Package, ShoppingBag, ArrowRight } from "lucide-react";
 import orderApi from "../../api/orderApi";
 import { mapOrder } from "../../../utils/mapOrder";
@@ -38,6 +38,11 @@ const PaymentSuccess = () => {
         </Link>
       </div>
     );
+  }
+
+  // Opened by hand, or not paid (any more): the order page shows the real state
+  if (!["paid", "overpaid"].includes(order.paymentStatus)) {
+    return <Navigate to={`/orders/${order.orderNumber}`} replace />;
   }
 
   const paidDisplay =

@@ -165,10 +165,14 @@ function VariantForm({ productId, variant, onCancel, onSaved }) {
       sku: form.sku.trim() || null,
       price: Number(form.price),
       compare_price: form.compare_price === '' ? null : Number(form.compare_price),
-      stock_quantity: Number(form.stock_quantity) || 0,
       config: toConfig(rows),
       is_active: form.is_active,
     };
+
+    // Send the stock only when it was changed here: customers may have bought some while this
+    // form was open, and saving a new price must not put the old number back.
+    const stock = Number(form.stock_quantity) || 0;
+    if (!variant || stock !== variant.stock_quantity) payload.stock_quantity = stock;
 
     // Quick check before calling the API (the backend enforces the same rule)
     if (payload.compare_price !== null && payload.compare_price <= payload.price) {
