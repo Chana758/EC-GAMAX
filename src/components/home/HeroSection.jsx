@@ -10,11 +10,13 @@ const SLIDE_MS = 6000; // time on each slide
 
 // Same size while loading and when shown, so the page below does not jump.
 // Phones and tablets: the 900 x 1200 picture (3:4), text at the bottom.
-// Laptops and up (lg): the 1920 x 800 one at 90% of the screen height (560-900px, never taller
-// than 64% of the width), text on the left. The picture is cut on its empty left side when
-// needed (85% from the left), so the products always stay in view.
+// Laptops and up (lg): the 1920 x 800 picture keeps its own shape (12:5), so it is
+// NOT cropped differently on each screen. The circle, the products and the coupon text
+// (PromoCoupon, placed in % of the banner) stay in the same place on a MacBook and on a 27" monitor.
+//   - lg:min-h-[520px]  : small laptops never get too short for the text
+//   - lg:max-h-[900px]  : huge monitors never get too tall (only then the top / bottom is trimmed a little)
 const FRAME =
-  "relative w-full overflow-hidden bg-[#05070F] aspect-[3/4] max-h-[85vh] md:max-h-[72vh] lg:aspect-auto lg:h-[clamp(560px,90vh,900px)] lg:max-h-[64vw]";
+  "relative w-full overflow-hidden bg-[#05070F] aspect-[3/4] max-h-[85vh] md:max-h-[72vh] lg:aspect-[12/5] lg:max-h-[900px] lg:min-h-[520px]";
 
 // prefers-reduced-motion: no autoplay, no fades
 const motionQuery =
@@ -88,7 +90,7 @@ const HeroSection = ({ slides = [], loading = false }) => {
               alt=""
               loading={i === 0 ? "eager" : "lazy"}
               fetchPriority={i === 0 ? "high" : "auto"}
-              className={`h-full w-full object-cover object-[70%_center] lg:object-[85%_center] transition-transform duration-[7000ms] ease-out motion-reduce:transition-none ${
+              className={`h-full w-full object-cover object-[70%_center] lg:object-center transition-transform duration-[7000ms] ease-out motion-reduce:transition-none ${
                 i === active ? "scale-[1.04]" : "scale-100"
               }`}
             />
