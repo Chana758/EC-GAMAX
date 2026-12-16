@@ -141,9 +141,25 @@ The language switch sits in the top bar. The storefront is translated at run tim
 
 ## Screenshots
 
-| Order center | Order details |
+### Home page banners
+
+Managed in the admin (order, schedule, phone picture); the coupon comes from the shop's active promo code.
+
+| Graphics cards | Build PC |
 |---|---|
+| ![Graphics cards banner](docs/screenshots/banner-graphics-cards.jpg) | ![Build PC banner](docs/screenshots/banner-build-pc.jpg) |
+| **Laptops** | **Monitors** |
+| ![Laptops banner](docs/screenshots/banner-laptops.jpg) | ![Monitors banner](docs/screenshots/banner-monitors.jpg) |
+
+### Admin panel
+
+| Dashboard | Sales report |
+|---|---|
+| ![Admin dashboard](docs/screenshots/admin-dashboard.jpg) | ![Sales report](docs/screenshots/admin-sales-report.jpg) |
+| **Order center** | **Order details** |
 | ![Admin order center](docs/screenshots/admin-orders.jpg) | ![Admin order details](docs/screenshots/admin-order-detail.jpg) |
+
+The dashboard and sales report show invented demo data.
 
 ---
 
