@@ -127,8 +127,10 @@ export const PAYMENT_LABELS = {
 
 // One line about the money, for the customer
 export const paymentStatusText = (order) => {
-  if (order.paymentStatus === "paid") return "Paid";
+  if (["paid", "overpaid"].includes(order.paymentStatus)) return "Paid";
   if (order.paymentStatus === "refunded") return "Refunded";
+  // paidAt stays after the first full payment, so less money now means some was given back
+  if (order.paymentStatus === "partially_paid") return order.paidAt ? "Partly refunded" : "Partly paid";
   if (order.paymentMethod === "cod") return "Pay the courier when you receive your order.";
   if (order.paymentStatus === "submitted") return "Payment sent. We are checking it.";
   if (order.status === "cancelled") return "Not paid.";

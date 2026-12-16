@@ -4,12 +4,14 @@ import { Printer, ArrowLeft } from "lucide-react";
 import orderApi from "../../api/orderApi";
 import useShopSettings from "../../hooks/useShopSettings";
 import { mapOrder } from "../../../utils/mapOrder";
+import { canViewInvoice } from "../../../utils/orderInvoice";
 import { formatCurrency } from "../../../utils/formatCurrency";
 
 const PAY = { khqr: "KHQR (Bakong)", cod: "Cash on delivery", aba: "ABA PayWay" };
 const PAY_STATUS = { paid: "Paid", partially_paid: "Partly paid", submitted: "Payment being checked", unpaid: "Not paid", refunded: "Refunded", overpaid: "Paid" };
 
 // Printable invoice / receipt for one order. "Print" -> the browser can save it as a PDF.
+// The customer sees it only after the shop accepted the order (see canViewInvoice).
 const Invoice = () => {
   const { orderNumber } = useParams();
   const { settings } = useShopSettings();
@@ -34,8 +36,24 @@ const Invoice = () => {
   if (order === undefined) return <p className="py-20 text-center text-sm text-gray-400">Loading…</p>;
   if (order === null) return <p className="py-20 text-center text-sm text-gray-500">Order not found.</p>;
 
+  // Typed the address by hand before the order was accepted (or it was cancelled)
+  if (!canViewInvoice(order)) {
+    return (
+      <div className="py-20 text-center">
+        <p className="text-sm text-gray-500">The invoice is ready after GAMMAX confirms your order.</p>
+        <Link to={`/orders/${order.orderNumber}`} className="mt-4 inline-block text-sm font-bold text-orange-600 hover:underline">
+          Back to order
+        </Link>
+      </div>
+    );
+  }
+
   const date = new Date(order.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-  const isPaid = ["paid", "overpaid"].includes(order.paymentStatus);
+  const isPaid = Boolean(order.paidAt) || ["paid", "overpaid"].includes(order.paymentStatus);
+  const payStatus =
+    order.paymentStatus === "partially_paid" && order.paidAt
+      ? "Partly refunded"
+      : PAY_STATUS[order.paymentStatus] ?? order.paymentStatus;
 
   return (
     <div className="bg-gray-100 py-8 print:bg-white print:py-0">
@@ -62,7 +80,9 @@ const Invoice = () => {
             <p className="text-xl font-bold text-gray-900">{isPaid ? "RECEIPT" : "INVOICE"}</p>
             <p className="mt-1 text-sm text-gray-600">No. <b>{order.orderNumber}</b></p>
             <p className="text-sm text-gray-600">Date: {date}</p>
-            {order.status === "cancelled" && <p className="mt-1 text-sm font-bold text-red-600">CANCELLED</p>}
+            {!isPaid && (
+              <p className="mt-1 text-sm font-bold text-red-600">{order.paymentStatus === "partially_paid" ? "PARTLY PAID" : "UNPAID"}</p>
+            )}
           </div>
         </div>
 
@@ -77,7 +97,7 @@ const Invoice = () => {
           <div className="sm:text-right">
             <p className="mb-1 text-xs font-bold uppercase text-gray-400">Payment</p>
             <p className="font-bold text-gray-900">{PAY[order.paymentMethod] ?? order.paymentMethod}</p>
-            <p className="text-gray-600">{PAY_STATUS[order.paymentStatus] ?? order.paymentStatus}</p>
+            <p className="text-gray-600">{payStatus}</p>
             {order.paidAt && <p className="text-gray-600">Paid on {new Date(order.paidAt).toLocaleDateString("en-GB")}</p>}
           </div>
         </div>

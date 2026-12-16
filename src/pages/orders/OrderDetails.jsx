@@ -4,6 +4,7 @@ import { ArrowLeft, RotateCcw, XCircle, PhoneCall, MessageSquare, Clock, FileTex
 import { useDispatch } from "react-redux";
 import orderApi from "../../api/orderApi";
 import { mapOrder, orderItemToCartItem, PAYMENT_LABELS, paymentStatusText } from "../../../utils/mapOrder";
+import { canViewInvoice } from "../../../utils/orderInvoice";
 import { formatCurrency, formatPayment } from "../../../utils/formatCurrency";
 import { formatDate } from "../../../utils/formatDate";
 import getErrorMessage from "../../../utils/getErrorMessage";
@@ -263,9 +264,12 @@ const OrderDetails = () => {
             <Button variant="outline" icon={RotateCcw} iconPosition="left" onClick={handleReorder}>
               Buy Again
             </Button>
-            <Button variant="outline" icon={FileText} iconPosition="left" onClick={() => navigate(`/orders/${order.orderNumber}/invoice`)}>
-              Invoice
-            </Button>
+            {/* Shown only after the shop accepted the order (paid, or COD confirmed) */}
+            {canViewInvoice(order) && (
+              <Button variant="outline" icon={FileText} iconPosition="left" onClick={() => navigate(`/orders/${order.orderNumber}/invoice`)}>
+                Invoice
+              </Button>
+            )}
             {order.canCancel && (
               <Button
                 variant="outline"
