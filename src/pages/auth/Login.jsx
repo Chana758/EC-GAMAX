@@ -12,6 +12,7 @@ import IconButton from "../../components/common/IconButton";
 import Input from "../../components/common/Input";
 import PasswordInput from "../../components/common/PasswordInput";
 import { loadFavorites } from "../../features/favorites/favoriteSlice";
+import { DEMO, DEMO_ACCOUNTS, DEMO_PASSWORD } from "../../demo/demo";
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -128,6 +129,27 @@ const Login = () => {
               {loading ? "Logging in..." : "Login"}
             </Button>
           </form>
+
+          {/* Portfolio demo: one tap fills the form */}
+          {DEMO && (
+            <div className="mt-6 space-y-2 border-t border-gray-100 pt-5">
+              <p className="text-center text-xs font-bold text-gray-500">Demo accounts</p>
+              {DEMO_ACCOUNTS.map((a) => (
+                <button
+                  key={a.email}
+                  type="button"
+                  onClick={() => {
+                    setEmail(a.email);
+                    setPassword(DEMO_PASSWORD);
+                    setError("");
+                  }}
+                  className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-xs font-bold text-gray-700 transition-colors hover:border-orange-600 hover:text-orange-600"
+                >
+                  {a.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="mt-8 text-center">
             <p className="text-xs font-bold text-gray-400">

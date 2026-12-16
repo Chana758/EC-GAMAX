@@ -4,6 +4,8 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ChatButton from "../common/ChatButton";
 import CookieConsent from "../common/CookieConsent";
+import DemoBar from "../../demo/DemoBar";
+import { DEMO } from "../../demo/demo";
 
 const NO_CHROME_ROUTES = ["/login", "/register", "/forgot-password", "/reset-password"];
 
@@ -16,6 +18,7 @@ const MainLayout = ({ children }) => {
 
   return (
     <div className="flex flex-col min-h-screen">
+      {DEMO && <DemoBar />}
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />

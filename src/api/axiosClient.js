@@ -1,4 +1,6 @@
 import axios from "axios";
+import { DEMO } from "../demo/demo";
+import { waitForServer } from "../demo/wakeServer";
 
 // One axios instance for the whole app.
 // baseURL comes from .env (VITE_API_BASE_URL), e.g. http://localhost:8001/api/v1
@@ -46,10 +48,24 @@ const endSession = () => {
   window.location.reload();
 };
 
+// Demo only: the free server fell asleep while the page was open. Wait until it is back, then
+// ask again. Only reading is repeated: an order sent twice could be placed twice.
+const askAgainWhenAwake = (error) => {
+  const asleep = !error.response || [502, 503, 504].includes(error.response.status);
+  if (!DEMO || !asleep || !error.config || error.config.askedAgain) return null;
+
+  const awake = waitForServer();
+  if (error.config.method !== "get") return null;
+  return awake.then((ok) => (ok ? api({ ...error.config, askedAgain: true }) : Promise.reject(error)));
+};
+
 // Runs after every response
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    const again = askAgainWhenAwake(error);
+    if (again) return again;
+
     if (error.response) {
       switch (error.response.status) {
         case 401:

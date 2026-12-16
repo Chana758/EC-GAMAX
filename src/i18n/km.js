@@ -1,6 +1,17 @@
 // Khmer for the shop pages. Key = the English text exactly as shown (spaces collapsed).
 // Text that is not listed stays in English. Admin pages stay in English.
 const KM = {
+  // Portfolio demo
+  "Portfolio demo: products, prices and orders are not real.": "គេហទំព័រសាកល្បងសម្រាប់ portfolio៖ ផលិតផល តម្លៃ និងការកុម្ម៉ង់មិនមែនជារឿងពិតទេ។",
+  "Demo accounts": "គណនីសាកល្បង",
+  "Try as customer": "សាកជាអតិថិជន",
+  "Try as staff (admin panel)": "សាកជាបុគ្គលិក (ផ្ទាំងគ្រប់គ្រង)",
+  "Starting the demo server": "កំពុងបើក server សាកល្បង",
+  "This portfolio demo runs on a free server that sleeps when nobody is using it. It is ready in about one minute.": "គេហទំព័រសាកល្បងនេះប្រើ server ឥតគិតថ្លៃ ដែលសម្រាកពេលគ្មានអ្នកប្រើ។ វានឹងរួចរាល់ក្នុងប្រហែលមួយនាទី។",
+  "The demo server is waking up. One moment…": "Server សាកល្បងកំពុងភ្ញាក់។ សូមរង់ចាំបន្តិច…",
+  "The demo server did not answer": "Server សាកល្បងមិនឆ្លើយតប",
+  "Please check your connection and try again in a moment.": "សូមពិនិត្យអ៊ីនធឺណិត រួចសាកម្តងទៀតបន្តិចក្រោយ។",
+
   // Menu, header, footer
   "Home": "ទំព័រដើម",
   "Deals": "ប្រូម៉ូសិន",

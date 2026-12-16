@@ -8,6 +8,8 @@ import ScrollToTop from './components/common/ScrollToTop';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import RefreshUser from './components/common/RefreshUser';
 import PageMeta from './components/common/PageMeta';
+import DemoGate from './demo/DemoGate';
+import { DEMO } from './demo/demo';
 
 // Boundary sits inside the layout, so Navbar/Footer keep working if a page crashes
 const AppContent = () => {
@@ -25,7 +27,7 @@ const AppContent = () => {
 };
 
 const App = () => {
-  return (
+  const shop = (
     <Provider store={store}>
       <BrowserRouter>
         <ScrollToTop />
@@ -35,6 +37,8 @@ const App = () => {
       </BrowserRouter>
     </Provider>
   );
+
+  return DEMO ? <DemoGate>{shop}</DemoGate> : shop;
 };
 
 export default App;
