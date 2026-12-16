@@ -9,7 +9,8 @@ Customers shop in **Khmer or English** and pay with **KHQR** (confirmed automati
 ![Redux](https://img.shields.io/badge/Redux%20Toolkit-2-764ABC?logo=redux&logoColor=white)
 
 - **Backend (Laravel API):** [Chana758/GAMAX_API](https://github.com/Chana758/GAMAX_API)
-- **Live demo:** coming soon
+- **Live demo:** [ec-gamax.vercel.app](https://ec-gamax.vercel.app). The free API server sleeps when nobody uses it, so the first visit can take about a minute.
+- **Try it:** on the login page choose *Try as customer* or *Try as staff*. Demo data only, no real payments.
 
 **In short**
 
