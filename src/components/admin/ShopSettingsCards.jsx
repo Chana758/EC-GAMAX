@@ -277,7 +277,7 @@ export default function ShopSettingsCards({ first }) {
       clearInterval(interval);
       clearTimeout(timeout);
     };
-  }, [telegramPending]);
+  }, [telegramPending, flash]);
 
   // Connect Telegram
   const connectTelegram = async () => {

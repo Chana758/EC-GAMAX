@@ -11,6 +11,13 @@ Customers shop in **Khmer or English** and pay with **KHQR** (confirmed automati
 - **Backend (Laravel API):** [Chana758/GAMAX_API](https://github.com/Chana758/GAMAX_API)
 - **Live demo:** coming soon
 
+**In short**
+
+- A complete shop: catalog, cart, checkout, orders, reviews, and an admin panel with sales reports.
+- KHQR payments that confirm on the page by themselves, through the Bakong API on the backend.
+- Khmer and English, from phones up to 27-inch screens.
+- Roles and permissions: customers, staff and admins each see only what they may use.
+
 ![GAMMAX storefront](docs/screenshots/storefront-home.jpg)
 
 ---
@@ -34,7 +41,7 @@ Customers shop in **Khmer or English** and pay with **KHQR** (confirmed automati
 - Home page with banners managed from the admin, categories, best sellers from real sales and recently viewed products.
 - Category, search and **Deals** pages with brand and price filters and sorting (price, newest, best selling, top rated).
 - Product pages with options (colour, RAM, storage…), each with its own price and stock, a photo gallery, **reviews** from real buyers, **questions and answers**, and **"Notify me"** when an option is sold out.
-- **Build PC:** pick one part for each slot (CPU, GPU, RAM…) and add the whole build to the cart.
+- **Build PC:** pick a graphics card, a power supply and a monitor, see whether the power supply is strong enough, and add the whole build to the cart.
 - Favourites saved to the account, so they follow the customer to other devices.
 - About, FAQs, Contact, Terms and Privacy pages filled from the shop's real settings; floating chat button (Telegram or phone).
 - Works from phones up to 27-inch screens.
@@ -85,7 +92,9 @@ Customers shop in **Khmer or English** and pay with **KHQR** (confirmed automati
 src/
 ├── api/            # axiosClient, endpoint list and one file per resource (orderApi, productApi …)
 ├── app/store.js    # Redux store
-├── features/       # Redux slices: auth, cart, favorites, products, ui
+├── data/           # FAQ texts
+├── demo/           # portfolio demo: waits for the free server, shared logins (off on a real shop)
+├── features/       # Redux slices: auth, cart, favorites, products
 ├── hooks/          # useShopSettings, usePermission, useReviews, useAdminList …
 ├── i18n/           # Khmer dictionary and the language switch
 ├── components/     # common UI, layout, home, product, cart, checkout, account, admin, dashboard …
@@ -119,6 +128,7 @@ npm run dev          # http://localhost:5173
 |---|---|
 | `VITE_API_BASE_URL` | The API, for example `http://localhost:8000/api/v1` |
 | `VITE_GOOGLE_MAPS_API_KEY` | Optional. Google Maps key for the delivery pin; leave empty to offer "Use my current location" only. Restrict it to your site in Google Cloud. |
+| `VITE_DEMO` | `true` only on the portfolio demo: shows the demo bar and shared logins, and waits while the free API server wakes up |
 
 Demo accounts come from the API's seeders (see the API README).
 
@@ -167,6 +177,7 @@ The dashboard and sales report show invented demo data.
 
 `npm run build` creates static files in `dist/`. Serve them with Nginx on the same domain as the API, with every unknown path falling back to `index.html` so React Router can handle it.
 The full server setup (API, frontend, HTTPS, queue and scheduler) is in the API's [docs/DEPLOY.md](https://github.com/Chana758/GAMAX_API/blob/main/docs/DEPLOY.md).
+The free demo (Vercel, Render and Neon) is in [docs/DEPLOY-PORTFOLIO.md](https://github.com/Chana758/GAMAX_API/blob/main/docs/DEPLOY-PORTFOLIO.md).
 
 ---
 

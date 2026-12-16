@@ -23,23 +23,17 @@ const ENDPOINTS = {
   // Products
   PRODUCTS: '/products',
   PRODUCT_DETAIL: (slug) => `/products/${slug}`,
+
   // Brands
   BRANDS: '/brands',
+
   // Addresses
   ADDRESSES: '/addresses',
   ADDRESS: (id) => `/addresses/${id}`,
 
-  // Cart
-  CART: '/cart',
-  CART_ITEMS: '/cart/items',
-  CART_ITEM: (id) => `/cart/items/${id}`,
-
   // Favorites
   FAVORITES: '/favorites',
   FAVORITE: (productId) => `/favorites/${productId}`,
-
-  // Coupons
-  COUPON_VALIDATE: '/coupons/validate',
 
   // Orders
   ORDERS: '/orders',
@@ -49,19 +43,6 @@ const ENDPOINTS = {
   ORDER_PAYMENT: (orderNo) => `/orders/${orderNo}/payment`, // "I've paid" (KHQR)
   ORDER_KHQR: (orderNo) => `/orders/${orderNo}/khqr`,             // Bakong QR with the amount
   ORDER_KHQR_CHECK: (orderNo) => `/orders/${orderNo}/khqr/check`, // paid yet?
-
-  // Payments
-  PAYMENT_CREATE: (orderNo) => `/orders/${orderNo}/payment`,
-  PAYMENT_STATUS: (orderNo) => `/orders/${orderNo}/payment/status`,
-
-  // Reviews
-  REVIEWS: (variantId) => `/variants/${variantId}/reviews`,
-
-  // Questions (Q&A)
-  QUESTIONS: (variantId) => `/variants/${variantId}/questions`,
-
-  // Stock alerts (Notify me)
-  STOCK_ALERTS: (variantId) => `/variants/${variantId}/stock-alerts`,
 
   // Banners
   BANNERS: '/banners',
