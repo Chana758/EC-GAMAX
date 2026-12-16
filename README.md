@@ -11,7 +11,7 @@ Customers shop in **Khmer or English** and pay with **KHQR** (confirmed automati
 - **Backend (Laravel API):** [Chana758/GAMAX_API](https://github.com/Chana758/GAMAX_API)
 - **Live demo:** coming soon
 
-![GAMMAX storefront](docs/screenshots/home.jpg)
+![GAMMAX storefront](docs/screenshots/storefront-home.jpg)
 
 ---
 
