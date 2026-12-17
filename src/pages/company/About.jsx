@@ -129,20 +129,28 @@ const About = () => {
           </ol>
         </div>
 
-        {/* The person behind the shop */}
+        {/* Who built this site */}
         <div className="bg-white rounded-[2.5rem] border border-gray-100 p-8 md:p-12 mb-16">
           <p className="text-[10px] font-black uppercase tracking-[0.3em] text-orange-600 mb-8 text-center">
-            The Team Behind GAMMAX
+            Built by
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-8 max-w-2xl mx-auto">
             <img src={pic} alt="Sam Channa" className="w-28 h-28 rounded-2xl object-cover shrink-0 border-4 border-orange-50" />
             <div className="text-center sm:text-left">
               <h3 className="text-xl font-black uppercase italic tracking-tighter text-gray-900">Sam Channa</h3>
-              <p className="text-orange-600 font-bold text-xs uppercase tracking-widest mb-3">Founder</p>
+              <p className="text-orange-600 font-bold text-xs uppercase tracking-widest mb-3">Full-Stack Developer</p>
               <p className="text-sm text-gray-500 leading-relaxed">
-                "Our goal is to create a digital experience that matches the raw power of the hardware we provide — built
-                for speed, reliability, and the Cambodian gaming community."
+                I am an ITE student at the Royal University of Phnom Penh. I designed and built GAMMAX myself: the shop
+                and admin panel in React, and the API behind them in Laravel with PostgreSQL.
               </p>
+              <a
+                href="https://github.com/Chana758"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-gray-900 hover:text-orange-600 transition-colors"
+              >
+                View my GitHub <ArrowRight size={14} />
+              </a>
             </div>
           </div>
         </div>
